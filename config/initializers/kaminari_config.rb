@@ -1,0 +1,8 @@
+Kaminari.configure do |config|
+	config.default_per_page = 5
+	config.max_per_page = 50
+	config.window = 4
+	config.outer_window = 0
+	config.left = 0
+	config.right = 0
+end

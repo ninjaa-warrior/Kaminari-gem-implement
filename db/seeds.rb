@@ -7,3 +7,15 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
+posts = {}
+
+20.times do |i|
+	Post.create({
+		            title: "Post Title #{i + 1}",
+		            body: "This is the body of post number #{i + 1}. It contains some example content."
+	            })
+end
+
+

@@ -1,2 +1,34 @@
-<h1>Posts#index</h1>
-<p>Find me in app/views/posts/index.html.erb</p>
+<div class="container">
+  <h1>All Posts  <%= link_to "create Post", new_post_path , class: "btn btn-primary"%></h1>
+
+ <div class="row">
+   <div class="col d-flex justify-content-around gap-3 mb-4 flex-wrap">
+     <% @posts.each do |post| %>
+       <div class="card col-4">
+         <div class="card-header">
+           <p><%= post.title %></p>
+         </div>
+         <div class="card-body">
+           <p><%= post.body %></p>
+
+         </div>
+       </div>
+
+
+
+     <% end %>
+   </div>
+
+ </div>
+
+<div class="row">
+  <div class="col d-flex justify-content-center ">
+    <%= paginate @posts, theme: nil %>
+  </div>
+
+</div>
+
+
+
+
+</div>

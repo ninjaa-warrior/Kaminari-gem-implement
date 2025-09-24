@@ -1,0 +1,21 @@
+<nav aria-label="Page navigation">
+  <ul class="pagination">
+    <% paginator.each_page do |page| %>
+      <% if page.left_outer? || page.right_outer? || page.inside_window? %>
+        <% if page.current? %>
+          <li class="page-item active" aria-current="page">
+            <span class="page-link"><%= page.number %></span>
+          </li>
+        <% else %>
+          <li class="page-item">
+            <%= link_to page.number, page_path(page), class: 'page-link' %>
+          </li>
+        <% end %>
+      <% elsif !page.was_truncated? %>
+        <li class="page-item disabled">
+          <span class="page-link">…</span>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</nav>
